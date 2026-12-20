@@ -2,6 +2,23 @@
 
 Chi tiết bổ sung cho [SKILL.md](SKILL.md): bảng viết tắt chuẩn, ví dụ code đầy đủ, cấu trúc thư mục đề xuất. Tải file này khi cần tra cứu viết tắt hoặc xem ví dụ implement cụ thể.
 
+## Thuật ngữ giữ nguyên
+
+Áp dụng [quy tắc tên hệ thống và thuật ngữ quen dùng](SKILL.md#tên-hệ-thống-và-thuật-ngữ-quen-dùng). Đây là các ví dụ phổ biến, không phải danh sách đóng. Giữ từ gốc, điều chỉnh casing theo code/database; tên bắt buộc của framework hoặc hợp đồng tích hợp giữ chính xác.
+
+| Nhóm | Thuật ngữ | Ví dụ code | Ví dụ database do dự án tự đặt |
+|---|---|---|---|
+| Tài khoản, phân quyền | User, Role, Permission | `UserRole`, `RolePermission` | `USER_ROLE`, `ROLE_PERMISSION` |
+| Đăng nhập, phiên làm việc | Login, Logout, Session, Token | `Login()`, `UserSession` | `LOGIN_LOG`, `USER_SESSION`, `TOKEN` |
+| Email | Email | `GuiEmail()`, `EmailConfig` | `EMAIL`, `EMAIL_CONFIG` |
+| Tệp và truyền tệp | File, Upload, Download | `UploadFile()`, `FileDinhKem` | `FILE_DINHKEM`, `UPLOAD_LOG` |
+| Cấu hình, nhật ký, bộ nhớ đệm | Config, Log, Cache | `ConfigService`, `CacheKey` | `CONFIG`, `SYSTEM_LOG`, `CACHE_KEY` |
+| Định danh, giao tiếp | ID, API, URL | `UserId`, `ApiClient`, `FileUrl` | `USER_ID`, `API_CONFIG`, `FILE_URL` |
+
+Ví dụ UI: “Địa chỉ email”, “Chọn file”, “Upload file thành công”. Có thể dùng “Đăng nhập” cho action `Login()`; không cần sao chép tên code lên giao diện. Với cùng một khái niệm trong cùng phạm vi, chọn một cách gọi và dùng nhất quán.
+
+Các thuật ngữ và chữ viết tắt chuẩn ở đây được giữ nguyên ngay cả khi là nhóm chính hoặc tên ngắn; không áp dụng điều kiện viết tắt tên tiếng Việt của mục tiếp theo.
+
 ## Bảng viết tắt chuẩn
 
 Dùng thống nhất toàn dự án. Không tự sáng tạo viết tắt mới khi chưa cập nhật bảng này.
@@ -27,6 +44,7 @@ Dùng thống nhất toàn dự án. Không tự sáng tạo viết tắt mới 
 | Hệ thống | HT | `HTPhanQuyen` |
 | Báo cáo | BC | `BCDoanhThu`, `BCTonKho` |
 | Phòng ban | PB | `PBKeToan` |
+| Nhân viên | NV | Nhóm phụ trong DB: `VIECLAM_NV`, `MA_NV`; bảng nhân viên vẫn là `NHANVIEN` |
 | Phiếu | P | `PNhap`, `PXuat`, `PThu`, `PChi` |
 | Kiểm tra | KT | `KTHopLe()` |
 | Cập nhật | *(không tắt — method)* | `CapNhatNhanVien()` |
@@ -39,15 +57,23 @@ Dùng thống nhất toàn dự án. Không tự sáng tạo viết tắt mới 
 
 ### Quy tắc áp dụng
 
-1. Ưu tiên giữ tên đầy đủ nếu dưới 30 ký tự và đọc dễ.
-2. Chỉ viết tắt phần bổ nghĩa, không viết tắt từ chính.
+1. Với tên code, ưu tiên giữ tên đầy đủ nếu dưới 30 ký tự và đọc dễ. Với database, nhóm phụ được phép viết tắt cả khi tên ngắn, theo [quy tắc nhóm có nghĩa](SKILL.md#quy-tắc-đặt-tên-database-theo-nhóm-có-nghĩa).
+2. Mặc định chỉ viết tắt phần bổ nghĩa, giữ từ chính. Riêng tên bảng DB vượt giới hạn sau khi đã viết tắt nhóm phụ thì được viết tắt nhóm chính theo bảng chuẩn để đáp ứng giới hạn.
 3. Viết tắt phải nằm trong bảng trên — không tự sáng tạo viết tắt mới khi chưa cập nhật bảng.
-4. Viết tắt giữ PascalCase: `CTDonHang` ✅, không phải `ctDonHang` hay `CT_DonHang`.
-5. Database column có thể dùng UPPERCASE viết tắt: `[Column("MAKH")]`, `[Column("SLTON")]`.
+4. Trong code, viết tắt giữ PascalCase: `CTDonHang` ✅, không phải `ctDonHang` hay `CT_DonHang`.
+5. Tên bảng/cột database dùng UPPERCASE, `_` giữa các nhóm có nghĩa: `VIECLAM_NHANVIEN` hoặc `VIECLAM_NV`, `[Column("MA_KH")]`, `[Column("SL_TON")]`. Ưu tiên giữ đầy đủ nhóm chính; không tách từng tiếng thành `VIEC_LAM_NHAN_VIEN`. Tên bảng do dự án tự đặt tối đa 30 ký tự, gồm cả `_`, tiền tố/hậu tố (dùng giới hạn ngắn hơn nếu DB/dự án yêu cầu). Vượt giới hạn thì bắt buộc viết tắt nhóm phụ trước, nhóm chính sau nếu cần; bổ sung viết tắt còn thiếu vào bảng trước khi dùng, không cắt chuỗi tùy tiện và phải kiểm tra trùng tên.
 6. Method, biến ưu tiên đầy đủ vì IDE đã có autocomplete: `LayDanhSachNhanVien()` tốt hơn `LayDSNV()`.
-7. Class entity và DTO mới được phép tắt nhiều, vì xuất hiện ở nhiều nơi.
+7. Trong code, class entity và DTO được phép tắt nhiều hơn method, biến, vì xuất hiện ở nhiều nơi. Database áp dụng quy tắc riêng ở mục 5.
 
-### Ví dụ so sánh độ dài
+### Ví dụ rút gọn tên bảng DB
+
+| Tên đầy đủ | Tên dùng trong DB | Lý do |
+|---|---|---|
+| `VIECLAM_NHANVIEN` | `VIECLAM_NHANVIEN` hoặc `VIECLAM_NV` | Tên ngắn; được phép viết tắt nhóm phụ |
+| `CHITIET_VIECLAM_NHANVIEN_PHONGBAN` | `CT_VIECLAM_NV_PB` | Vượt 30 ký tự; viết tắt nhóm phụ, giữ `VIECLAM` |
+| `CHITIET_HOPDONG_NHANVIEN_PHONGBAN` | `CT_HOPDONG_NV_PB` | Vượt 30 ký tự; giữ `HOPDONG` rõ nghĩa, tránh xung đột `HD` |
+
+### Ví dụ so sánh độ dài trong code
 
 | Tên đầy đủ | Độ dài | Tên đề xuất | Ghi chú |
 |---|---|---|---|
@@ -72,7 +98,7 @@ File và class trùng tên (`NhanVien.cs` chứa `class NhanVien`). Class Pascal
 [Table("NHANVIEN")]
 public class NhanVien
 {
-    [Key][Column("MANV")]
+    [Key][Column("MA_NV")]
     public int MaNhanVien { get; set; }
 
     [Column("HOTEN")]
@@ -88,8 +114,8 @@ public class NhanVien
 public class NHANVIEN
 {
     [Key]
-    [Column("MANV")]
-    public int MANV { get; set; }
+    [Column("MA_NV")]
+    public int MA_NV { get; set; }
 
     [Column("HOTEN")]
     public string HOTEN { get; set; }
@@ -100,10 +126,10 @@ Cả hai cách (PascalCase truyền thống + attribute mapping, hoặc UPPERCAS
 
 #### Database View
 
-Tên view: `VW_TenView` (uppercase phần `VW_`, PascalCase phần tên). Class: `TenViewView` với hậu tố `View` và `[Keyless]`.
+Tên view: tiền tố `VW_` và phần tên UPPERCASE theo nhóm có nghĩa, ví dụ `VW_THONGTIN_DONHANG`. Class PascalCase với hậu tố `View` và `[Keyless]`.
 
 ```csharp
-[Table("VW_TTDonHang")]
+[Table("VW_THONGTIN_DONHANG")]
 [Keyless]
 public class TTDonHangView
 {
@@ -203,7 +229,7 @@ public class ApplicationUser : IdentityUser
     [Display(Name = "Ngày sinh")]
     public DateTime? NgaySinh { get; set; }
 
-    [Column("MAPB")]
+    [Column("MA_PB")]
     public int? MaPhongBan { get; set; }
 }
 ```
@@ -218,7 +244,7 @@ Class PascalCase tiếng Việt không dấu, mapping bằng annotation JPA `@Ta
 public class NhanVien {
 
     @Id
-    @Column(name = "MANV")
+    @Column(name = "MA_NV")
     private Integer maNhanVien;
 
     @Column(name = "HOTEN")
@@ -282,7 +308,7 @@ Class PascalCase tiếng Việt không dấu, mapping bằng decorator TypeORM. 
 ```typescript
 @Entity('NHANVIEN')
 export class NhanVien {
-  @PrimaryColumn({ name: 'MANV' })
+  @PrimaryColumn({ name: 'MA_NV' })
   maNhanVien: number;
 
   @Column({ name: 'HOTEN' })

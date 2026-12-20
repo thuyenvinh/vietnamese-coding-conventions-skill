@@ -31,19 +31,21 @@ Nội dung trong `SKILL.md`/`reference.md` là hướng dẫn thuần văn bản
 
 ## Những điểm chính
 
-- Nguyên tắc vàng: mọi thứ người dùng cuối nhìn thấy → tiếng Việt CÓ DẤU; mọi thứ máy/IDE/compiler đọc → tiếng Việt KHÔNG DẤU.
+- Nguyên tắc vàng: nội dung tiếng Việt trên UI CÓ DẤU; tên tiếng Việt trong code/database KHÔNG DẤU. Giữ nguyên thuật ngữ hệ thống và từ quen dùng như `User`, `Role`, `Login`, `Email`, `File`, `Config`, `API`, `ID`; áp dụng casing theo nơi sử dụng, ví dụ `UserRole` → `USER_ROLE`. Một khái niệm dùng một cách gọi nhất quán; tên bắt buộc của framework/hợp đồng tích hợp giữ chính xác. Xem [thuật ngữ giữ nguyên](reference.md#thuật-ngữ-giữ-nguyên).
 - Tên class/file/biến/method: PascalCase, KHÔNG DẤU (ví dụ: `NhanVien`, `LayDanhSach()`).
-- Tên bảng/cột DB: UPPERCASE KHÔNG DẤU (ví dụ: `NHANVIEN`, `HOTEN`).
+- Tên bảng/cột DB: UPPERCASE KHÔNG DẤU, dùng `_` giữa các nhóm có nghĩa. Ví dụ “Việc làm nhân viên” → `VIECLAM_NHANVIEN` hoặc `VIECLAM_NV`: giữ đầy đủ nhóm chính, cho phép viết tắt nhóm phụ theo bảng chuẩn cả khi tên ngắn. Một nhóm đứng riêng vẫn viết liền: `NHANVIEN`, `HOTEN`.
 - Label/button/validation/message UI: Tiếng Việt CÓ DẤU (ví dụ: "Họ và tên", "Lưu").
 - Route URL: kebab-case KHÔNG DẤU (ví dụ: `api/nhan-vien`).
 - Bảng viết tắt chuẩn được đề xuất (ví dụ: TT, CT, DS, DM, SL, PB, KH, NCC, BC) — dùng thống nhất toàn dự án; tránh tự sáng tạo viết tắt nếu chưa được thống nhất. Xem đầy đủ tại [reference.md](reference.md#bảng-viết-tắt-chuẩn).
 
 ## Checklist trước khi commit
 
-- Tên class/file/biến/method: tiếng Việt không dấu (PascalCase/camelCase).
-- Tên bảng/cột DB: UPPERCASE không dấu.
-- UI text (`Display`, validation, placeholder, button, toast): tiếng Việt có dấu.
-- Tên dài > 30 ký tự đã áp dụng viết tắt theo bảng chuẩn.
+- Tên class/file/biến/method: tiếng Việt không dấu hoặc thuật ngữ quen dùng được giữ nguyên, casing theo ngôn ngữ.
+- Tên bảng/cột DB: UPPERCASE không dấu, `_` giữa các nhóm có nghĩa; ưu tiên viết tắt nhóm phụ theo bảng chuẩn.
+- Tên bảng do dự án tự đặt tối đa **30 ký tự**, gồm cả `_`, tiền tố/hậu tố (hoặc giới hạn ngắn hơn của DB/dự án). Nếu quá dài, bắt buộc viết tắt nhóm phụ trước, nhóm chính sau nếu cần; tên vẫn rõ nghĩa và không trùng. Ví dụ: `CHITIET_VIECLAM_NHANVIEN_PHONGBAN` → `CT_VIECLAM_NV_PB`. Bổ sung viết tắt còn thiếu vào bảng chuẩn trước khi dùng; tên bắt buộc từ framework/hợp đồng tích hợp giữ nguyên.
+- UI text (`Display`, validation, placeholder, button, toast): tiếng Việt có dấu, cho phép thuật ngữ quen dùng như “Email”, “file”.
+- Thuật ngữ hệ thống dùng nhất quán; tên bắt buộc từ framework/hợp đồng tích hợp giữ chính xác.
+- Tên code dài > 30 ký tự đã áp dụng viết tắt theo bảng chuẩn; nhóm phụ trong tên DB được phép viết tắt cả khi tên ngắn.
 - Không đổi tên bảng Identity mặc định (`AspNetUsers`, ...).
 - Route URL: kebab-case không dấu.
 - Comment giải thích logic phức tạp: tiếng Việt có dấu.
